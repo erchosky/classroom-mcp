@@ -1,0 +1,53 @@
+#!/bin/sh
+# Lanzador único de Classroom MCP para todos los clientes (ChatGPT, Codex, Claude, Gemini, Antigravity).
+#
+#   sh bin/classroom-mcp              servidor MCP por stdio (lo que arrancan los clientes)
+#   sh bin/classroom-mcp autorizar    autorización con Google (una sola vez, la comparten todos)
+#   sh bin/classroom-mcp comprobar    prueba real contra Classroom
+#
+# Dependencias: usa uv si está instalado (las descarga una vez y las cachea). Si no, crea un
+# entorno virtual en la carpeta de datos con un Python >= 3.10. Todo lo que no es protocolo MCP
+# va a stderr: stdout es exclusivo del protocolo.
+set -eu
+
+HERE=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
+DATA="${CLASSROOM_MCP_DATA:-$HOME/.classroom-mcp}"
+REQS="$HERE/requirements.txt"
+
+# Las apps de escritorio de macOS no heredan el PATH de la terminal: se buscan las rutas habituales.
+find_tool() {
+    for candidate in "$(command -v "$1" 2>/dev/null || true)" "$HOME/.local/bin/$1" "$HOME/.cargo/bin/$1" \
+                     "/opt/homebrew/bin/$1" "/usr/local/bin/$1"; do
+        if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+            echo "$candidate"
+            return 0
+        fi
+    done
+    return 1
+}
+
+if UV=$(find_tool uv); then
+    exec "$UV" run --quiet --no-project --python '>=3.10' --with-requirements "$REQS" \
+        python "$HERE/server.py" "$@"
+fi
+
+VENV="$DATA/venv"
+if [ ! -x "$VENV/bin/python" ] || ! cmp -s "$REQS" "$VENV/.requirements.txt"; then
+    PY=""
+    for name in python3.14 python3.13 python3.12 python3.11 python3.10 python3; do
+        if candidate=$(find_tool "$name") && "$candidate" -c 'import sys; sys.exit(sys.version_info < (3, 10))' 2>/dev/null; then
+            PY=$candidate
+            break
+        fi
+    done
+    if [ -z "$PY" ]; then
+        echo "classroom-mcp: hace falta uv (recomendado: brew install uv) o Python 3.10 o superior." >&2
+        exit 1
+    fi
+    echo "classroom-mcp: preparando el entorno en $VENV (solo la primera vez)..." >&2
+    mkdir -p "$DATA" && chmod 700 "$DATA"
+    "$PY" -m venv "$VENV" >&2
+    "$VENV/bin/python" -m pip install --quiet --disable-pip-version-check -r "$REQS" >&2
+    cp "$REQS" "$VENV/.requirements.txt"
+fi
+exec "$VENV/bin/python" "$HERE/server.py" "$@"

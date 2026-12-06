@@ -1,0 +1,17 @@
+# Lo usa el paquete de Claude Desktop (MCPB con runtime uv). Las mismas dependencias que requirements.txt.
+[project]
+name = "classroom-mcp"
+version = "2.1.0"
+description = "MCP de solo lectura para Google Classroom (vista de alumno)"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.12,<2",
+    "google-api-python-client>=2,<3",
+    "google-auth-oauthlib>=1.2,<2",
+    "google-auth-httplib2>=0.2",
+    "httplib2>=0.20",
+    "requests>=2.31",
+    "uvicorn>=0.30",
+    "pypdf>=4",
+    "tzdata",
+]
