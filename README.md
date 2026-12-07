@@ -9,6 +9,10 @@ Me hice este MCP para poder preguntarle a la IA qué tengo en Classroom sin tene
 
 Funciona en **solo lectura**: consulta la información, pero no entrega tareas ni modifica Classroom. Cada persona usa su propia cuenta de Google; el proyecto no incluye mis credenciales ni mis datos.
 
+## Por dónde empezaría
+
+Para probarlo con tu cuenta, yo empezaría preguntando «¿Qué tengo pendiente esta semana?» y luego elegiría una asignatura para bajar al detalle por temas. En el repositorio está la instalación. Para probar cambios de código sin iniciar sesión, están las pruebas con datos de ejemplo.
+
 ## ¿Qué puedes hacer con él?
 
 | Herramienta | Para qué sirve |
