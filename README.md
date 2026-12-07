@@ -1,5 +1,10 @@
 # Classroom MCP
 
+Me daba pereza tener que ir entrando en cada asignatura de Classroom para ver si tenía una entrega nueva, una nota o un aviso. Así que me hice un MCP para poder preguntarle directamente a la IA cosas como qué tengo pendiente esta semana o qué me han corregido.
+
+No se limita a listar tareas: también organiza información por asignaturas y temas, detecta cambios y puede consultar materiales y adjuntos con los permisos correspondientes. Cada uno conecta su propia cuenta de Google. El MCP está pensado para consultar, no para entregar deberes ni modificar Classroom.
+
+
 Me hice este MCP para poder preguntarle a la IA qué tengo en Classroom sin tener que ir entrando clase por clase. Puedes consultar tareas, fechas, notas, avisos y materiales desde ChatGPT, Claude y otros clientes compatibles.
 
 Funciona en **solo lectura**: consulta la información, pero no entrega tareas ni modifica Classroom. Cada persona usa su propia cuenta de Google; el proyecto no incluye mis credenciales ni mis datos.
